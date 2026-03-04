@@ -1,0 +1,171 @@
+.bubble {
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin: 6px 0;
+    max-width: 80%
+}
+
+.me {
+    background: rgba(245, 158, 11, 0.72);
+    color: #d9fbf6;
+    margin-left: auto
+}
+
+.them {
+    background: #1a1d24;
+    color: #e6e7eb;
+    margin-right: auto
+}
+
+.thread {
+    display: flex;
+    flex-direction: column;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-bottom: 16px;
+}
+
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.user-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(26, 29, 36, 0.6);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: #e6e7eb;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.user-card:hover {
+    background: rgba(26, 29, 36, 0.9);
+    border-color: rgba(251, 191, 36, 0.5);
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.25);
+    transform: translateY(-2px);
+}
+
+.user-card.active {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+}
+
+.user-status {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    box-shadow: 0 0 10px currentColor;
+    flex-shrink: 0;
+}
+
+.user-status.online {
+    background: #10b981 !important;
+    color: #10b981 !important;
+    box-shadow: 0 0 12px #10b981 !important;
+}
+
+.user-status.offline {
+    background: #6b7280 !important;
+    color: #6b7280 !important;
+    box-shadow: 0 0 8px #6b7280 !important;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.status-text {
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+.status-text.online {
+    color: #10b981 !important;
+}
+
+.status-text.offline {
+    color: #9ca3af !important;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.status-badge {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.status-badge.online {
+    background: rgba(16, 185, 129, 0.25) !important;
+    color: #10b981 !important;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.status-badge.offline {
+    background: rgba(107, 114, 128, 0.25) !important;
+    color: #9ca3af !important;
+    border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor !important;
+    flex-shrink: 0;
+}
+
+.status-badge.online .status-dot {
+    background: #10b981 !important;
+    animation: statusPulse 2s ease-in-out infinite;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.status-badge.offline .status-dot {
+    background: #6b7280 !important;
+    animation: none;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
